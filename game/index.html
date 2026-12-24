@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — The Lantern Road</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Embervale open world game canvas"></canvas>
+
+<div id="hud" class="hidden">
+  <section id="quest-panel" aria-label="Current quest">
+    <div class="eyebrow">✦ MAIN QUEST</div>
+    <h1 id="quest-title">The Lantern Road</h1>
+    <p id="quest-text">Follow the gold route to Mira in Emberwick.</p>
+    <div id="quest-meta"><span id="quest-distance">128 m</span><span id="quest-progress">Beacons 0 / 3</span></div>
+    <div id="quest-bar"><i id="quest-fill"></i></div>
+  </section>
+
+  <header id="title-strip">
+    <div id="game-title">EMBERVALE</div>
+    <div id="compass"><span>W</span><i></i><span id="compass-dir">N</span><i></i><span>E</span></div>
+    <div id="clock">☀ Morning · Day 1</div>
+  </header>
+
+  <section id="minimap-wrap" aria-label="Minimap">
+    <canvas id="minimap" width="248" height="248"></canvas>
+    <div id="minimap-caption">MAP · click = waypoint · M = atlas</div>
+  </section>
+
+  <section id="vitals">
+    <div id="hearts">♥♥♥♥♥</div>
+    <div class="meter"><span>Stamina</span><b><i id="stamina-fill"></i></b></div>
+    <div id="purse">◆ <span id="shards">0</span> sunshards &nbsp;·&nbsp; ✦ <span id="discovered">1</span>/8 places</div>
+  </section>
+
+  <div id="context-prompt">WASD walk · mouse drag look · E talk / ride</div>
+  <div id="speedometer" class="hidden"><strong id="speed">0</strong><span>km/h<br>PONY CART</span></div>
+  <div id="toast" class="hidden"></div>
+  <div id="dialogue" class="hidden"><b id="dialogue-name">Mira</b><p id="dialogue-text"></p><span>Press E to continue</span></div>
+</div>
+
+<div id="map-overlay" class="hidden" role="dialog" aria-label="Atlas of Embervale">
+  <div id="map-card">
+    <canvas id="atlas" width="920" height="640"></canvas>
+    <aside>
+      <div class="eyebrow">ATLAS OF EMBERVALE</div>
+      <h2>Choose your road</h2>
+      <p>Gold dashes are your quest route. Click the atlas to drop a waypoint, then follow the compass.</p>
+      <ul id="atlas-quests"></ul>
+      <p class="map-keys"><b>M / Esc</b> close &nbsp; <b>E</b> interact &nbsp; <b>Shift</b> sprint</p>
+    </aside>
+  </div>
+</div>
+
+<div id="start-overlay">
+  <div id="start-card">
+    <div class="eyebrow">AN OPEN-WORLD LANTERN TALE</div>
+    <h1>EMBERVALE</h1>
+    <h2>The Lantern Road</h2>
+    <p>Cross meadows, a river bridge, lavender fields and the windy coast — on foot or by pony cart. Gather sunshards, meet the valley folk, and relight three beacons before the festival.</p>
+    <button id="play-button">▶ &nbsp;Begin the journey</button>
+    <div class="controls-grid">
+      <span><b>WASD</b> walk / drive</span><span><b>Mouse drag</b> look</span>
+      <span><b>E</b> talk · ride · light</span><span><b>Shift</b> sprint</span>
+      <span><b>Space</b> hop</span><span><b>M</b> atlas map</span>
+    </div>
+  </div>
+</div>
+
+<div id="win-overlay" class="hidden">
+  <div id="win-card">
+    <div class="eyebrow">✦ FESTIVAL OF LIGHTS ✦</div>
+    <h1>The valley glows again</h1>
+    <p id="win-text">Every beacon is lit. Embervale thanks its lantern keeper.</p>
+    <button id="roam-button">Keep exploring</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
